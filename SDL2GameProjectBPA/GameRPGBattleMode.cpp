@@ -129,6 +129,7 @@ void GameRPGBattleMode::Tick(float DeltaTime)
 		//setting battleFinished to true will end the battle mode screen
 			battleFinished = true;
 	}
+
 	MyScratch->ZWriteOn = true;
 	MyScratch->SetCamera(CameraStart, CameraEnd);
 	for (int i = 0; i < SceneParserObject.scene_objects.size(); i++)
@@ -174,12 +175,19 @@ void GameRPGBattleMode::Tick(float DeltaTime)
 	MyScratch->SetTexture(Palette, w64, h64);
 
 
+	
+
 	//MOVE AGENTS
 	
 	MoveBattleAgentToTarget(0,PlayerParty,1,EnemyParty,MyScratch->Modulous(totalTime));
 
 	//DRAW BATTLE AGENTS
 	MyScratch->UsePillowShadeNormals = true;
+
+
+
+
+
 	//HERO
 	for (int i = 0; i < PartySize; i++)
 	{
