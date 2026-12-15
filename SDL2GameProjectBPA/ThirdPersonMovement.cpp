@@ -22,9 +22,16 @@ void ThirdPersonMovement::UpdateMovement(float DeltaTime, DrawScratchSpace* MySc
 
     //Apply Movement
     vec3d Move = (right * MyScratch->Input->GetMovementX()) + (forward * MyScratch->Input->GetMovementY());
+    
+
+   
     MoveVec = Move;
     bMoving = abs(Move.length_squared()) > 0.01f;
 
+    if (bMoving)
+    {
+        Move = MyScratch->Normalize(Move);
+    }
 
 
     Pos = Pos + Move * Speed * DeltaTime;
@@ -33,6 +40,8 @@ void ThirdPersonMovement::UpdateMovement(float DeltaTime, DrawScratchSpace* MySc
 
      //Apply rotation
      Rot = vec3d{ 1.0f + (MyScratch->Input->GetMovementY() * -0.3f),0.0f,3.0f + (MyScratch->Input->GetMovementX() * 0.35f) };
+
+
 
 }
 
