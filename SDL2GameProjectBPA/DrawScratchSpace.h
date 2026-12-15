@@ -3,8 +3,8 @@
 //#define SCREEN_X 240
 //#define SCREEN_Y 240//160
 //SCREEN SIZES: 240,240  or 240,160 or 160,240  (256 x 224 is a ps1 res)  
-#define SCREEN_X 256
-#define SCREEN_Y 224 //160
+#define SCREEN_X 240
+#define SCREEN_Y 160 //160
 
 
 #define TOTAL_PIXELS (SCREEN_X * SCREEN_Y)
@@ -233,6 +233,11 @@ public:
     void SetTexture(RGB* tex, int w, int h);
 
 
+
+   
+
+
+
     void MoveMainspaceToExtraBuffer();
     void MultiplyBuffers();
     void ColorizeBuffer(RGB* buffer, const RGB& color);
@@ -375,8 +380,8 @@ public:
     float MaxLambertDarkness = 0.25f;
 
 //3D Functions:
-    void MultiplyMatrixVector(vec3d& i, vec3d& o, mat4x4& m);
-
+    //void MultiplyMatrixVector(vec3d& i, vec3d& o, mat4x4& m);
+    void MultiplyMatrixVector(const vec3d& i, vec3d& o, const mat4x4& m);
     
     void MultiplyMatrixVectorArray(mat4x4& m, vec3d* in,vec3d* out,size_t count);
     
@@ -391,17 +396,17 @@ public:
    
     bool IsInView(const vec3d& c, float r,float NearClip, float FarClip,float tanHalfFovX, float tanHalfFovY);
 
-    void DrawMesh(Mesh m);
-    void DrawMesh(Mesh m,vec3d loc);
-    void DrawMesh(Mesh m, vec3d loc, vec3d rot);
-    void DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale);
-    void DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale, bool edge_light);
-    void DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale, bool edge_light, bool texture_edge_light);
-    void DifferDrawMesh(Mesh m);
-    void DifferDrawMesh(Mesh m, vec3d loc);
-    void DifferDrawMesh(Mesh m, vec3d loc, vec3d rot);
-    void DifferDrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale);
-    void DifferDrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale, bool edge_light);
+    void DrawMesh(const Mesh& m);
+    void DrawMesh(const Mesh& m,vec3d loc);
+    void DrawMesh(const Mesh& m, vec3d loc, vec3d rot);
+    void DrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale);
+    void DrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale, bool edge_light);
+    void DrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale, bool edge_light, bool texture_edge_light);
+    void DifferDrawMesh(const Mesh& m);
+    void DifferDrawMesh(const Mesh& m, vec3d loc);
+    void DifferDrawMesh(const Mesh& m, vec3d loc, vec3d rot);
+    void DifferDrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale);
+    void DifferDrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale, bool edge_light);
     void DrawSortedDifferedMeshes();
     vec3d ComputeTriangleNormal(const vec3d& p0, const vec3d& p1, const vec3d& p2);
     RGB GouraudShade(const vec3d& normal, const RGB& base);

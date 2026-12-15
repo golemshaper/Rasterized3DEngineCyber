@@ -29,8 +29,8 @@
 //GameModelViewer* TheGame = new GameModelViewer();
 //HelloSceneFile* TheGame = new HelloSceneFile();
 //GameAthenaSlashEmUp* TheGame = new GameAthenaSlashEmUp();
-//GameRPGWorld* TheGame = new GameRPGWorld();
-GameAthenaRailShmup* TheGame = new GameAthenaRailShmup();
+GameRPGWorld* TheGame = new GameRPGWorld();
+//GameAthenaRailShmup* TheGame = new GameAthenaRailShmup();
 
 //For another game example, inherit the base class, and override the Tick function. GameTwo* TheGame = new GameTwo();
 //You can also make different tick function with different states for different game modes/screens/scenes in the Game class!
@@ -148,7 +148,9 @@ bool run(SDL_Renderer* renderer) {
     // update the screen
     SDL_RenderPresent(renderer);
    // SDL_Delay(16); // ~30 FPS cap
-    SDL_Delay(4); // ~60 FPS cap
+    //SDL_Delay(4); // ~60 FPS cap
+    SDL_Delay(2); // 
+
 
     return true;
 }

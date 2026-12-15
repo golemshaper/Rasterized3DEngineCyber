@@ -30,7 +30,6 @@ Positions:
  56.775 -7.094 -46.204
  24.207 -1.460 -24.594
  -75.604 -15.995 -88.570
- -6.076 1.932 -52.047
 
 Rotations:
  0.000 0.000 0.000
@@ -43,7 +42,7 @@ Objects:
 TownOne,Overworld,0,0,0,true,Town,Hildaberg
 RPG_World,Overworld,1,0,0,true,Terrain,B
 SpawnPoint,Overworld,2,0,0,true,PlayerSpawn,Hidden
-RPG_World_Collider,Overworld,1,0,0,false,TerrainCollider
+RPG_World_Collider,Overworld,1,0,0,true,TerrainCollider
 TownTwo,Overworld,3,0,0,true,Town,Brom-Vale
 ForestA,Overworld,4,0,0,true,
 ForestB,Overworld,5,0,0,true,
@@ -74,6 +73,5 @@ SingleTree,Overworld,27,0,0,true,None
 SingleTree,Overworld,28,0,0,true,None
 SingleTree,Overworld,29,0,0,true,None
 BridgeReflection,Overworld,30,0,0,true,None
-TEMP,Overworld,31,0,0,true,
 
 DialogueTriggers:

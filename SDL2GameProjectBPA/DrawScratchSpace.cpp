@@ -2,6 +2,7 @@
 #include <random>
 #include <algorithm>
 #include "TextSprites.h"
+#include <iostream>
 //#include "BMPReader.hpp"
 
 
@@ -188,7 +189,6 @@ void DrawScratchSpace::BlendBuffers(float amount)
     amount = 1.0f - amount;
     for (int i = 0; i < TOTAL_PIXELS; ++i)
     {
-
         MainSpace[i] = Lerp(MainSpace[i] , ExtraBuffer[i] ,amount);
     }
 }
@@ -570,7 +570,7 @@ void DrawScratchSpace::DrawSquareMultiply(int x, int y, int size, RGB color)
 void DrawScratchSpace::DrawTriangle(Point p0, Point p1, Point p2, RGB color) {
 
     
-
+    
 
     // Sort points by y-coordinate (ascending)
     if (p1.y < p0.y) std::swap(p0, p1);
@@ -603,6 +603,8 @@ void DrawScratchSpace::DrawTriangle(Vertex v0, Vertex v1, Vertex v2)
 }
 void DrawScratchSpace::DrawTriangle(Vertex v0, Vertex v1, Vertex v2, int z)
 {
+
+    
     //const RGB* TestTexture = TextureBuffer;  //USE THE TEXTURE FROM THE TEXTURE BUFFER.
     const RGB* CurrentTexture = TextureBuffer;  //USE THE TEXTURE FROM THE TEXTURE BUFFER.
     //I DISABLED IT, BUT IT CAN BE LOADED FROM THE TEXTURE BUFFER.
@@ -1379,9 +1381,8 @@ vec3d DrawScratchSpace::GetMovementInput()
     };
 }
 
-
-
-void DrawScratchSpace::MultiplyMatrixVector(vec3d& i, vec3d& o, mat4x4& m)
+void DrawScratchSpace::MultiplyMatrixVector(const vec3d& i,vec3d& o,const mat4x4& m)
+//void DrawScratchSpace::MultiplyMatrixVector(vec3d& i, vec3d& o, mat4x4& m)
 {
     o.x = i.x * m.m[0][0] + i.y * m.m[1][0] + i.z * m.m[2][0] + m.m[3][0];
     o.y = i.x * m.m[0][1] + i.y * m.m[1][1] + i.z * m.m[2][1] + m.m[3][1];
@@ -1821,31 +1822,33 @@ bool DrawScratchSpace::IsInView(const vec3d& c, float r,float NearClip, float Fa
 
     return true;
 }
-void DrawScratchSpace::DrawMesh(Mesh m)
+void DrawScratchSpace::DrawMesh(const Mesh& m)
 {
     DrawMesh(m, { 0,0,0 }, { 1,0,0 });
 }
 
-void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc)
+void DrawScratchSpace::DrawMesh(const Mesh& m, vec3d loc)
 {
     DrawMesh(m, { 0,0,0 }, { 1,0,0 });
 }
 
-void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot)
+void DrawScratchSpace::DrawMesh(const Mesh& m, vec3d loc, vec3d rot)
 {
     DrawMesh(m, loc, rot, { 1,1,1 });
 }
-void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale)
+void DrawScratchSpace::DrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale)
 {
-
+    
 //THIS IS THE MAIN ONE!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     //Clear Last Alpha buffer
     ClearBuffer(LastAlphaCopy);
+
+  
+
     // -----------------------------
     // STORE DATA OTHER FUNCTIONS MAY NEED
     // -----------------------------
     LastLocation = loc;
-
 
     // -----------------------------
     // BUILD ROTATION MATRICES
@@ -1916,6 +1919,7 @@ void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale)
     matView = CalculateViewMatrix();
 
 
+   
     //------------------------------
     //FRUSTRUM CULLING
     //------------------------------
@@ -1942,10 +1946,11 @@ void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale)
     //-----------------------------
     std::vector<triangle> vecTrianglesToRaster;
 
-    for (auto tri : m.Tris)
+    //bool even = false;
+    for (auto& tri : m.Tris)
     {
-       
-
+      /*  even = !even;
+        if (even)continue;*/
         triangle triWorld, triViewed, triProjected;
 
         // Apply WORLD transform
@@ -2059,6 +2064,7 @@ void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale)
     }
 
 
+
    
 
 
@@ -2070,6 +2076,9 @@ void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale)
         float z2 = (t2.p[0].z + t2.p[1].z + t2.p[2].z) / 3.0f;
         return z1 > z2;
     });
+
+
+    
     float ZFog = 0.0f;
     // Rasterize
     for (auto& triProjected : vecTrianglesToRaster)
@@ -2137,17 +2146,15 @@ void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale)
         Vertex p1 = { static_cast<int>(triProjected.p[1].x), static_cast<int>(triProjected.p[1].y), RGB{R,1*G,B}};
         Vertex p2 = { static_cast<int>(triProjected.p[2].x), static_cast<int>(triProjected.p[2].y), RGB{R,G,1*B}};
         
-
+       
        
         //lighting
+      
         if (UseGouraudShading && !DrawUnlit)
         {
             RGB color0 = GouraudShade(triProjected.normal[0], p0.color);
             RGB color1 = GouraudShade(triProjected.normal[1], p1.color);
             RGB color2 = GouraudShade(triProjected.normal[2], p2.color);
-
-           /* vec3d spherical_normals =  LastLocation - triProjected.p[0];
-            spherical_normals = Normalize(spherical_normals);*/
 
 
             p0.color = color0;
@@ -2258,12 +2265,12 @@ void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale)
     DrawHighlightEdgeOnly = false;
 }
 
-void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale, bool edge_light)
+void DrawScratchSpace::DrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale, bool edge_light)
 {
     DrawMesh(m, loc, rot, scale, edge_light, true);
 }
 
-void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale, bool edge_light, bool texture_edge_light)
+void DrawScratchSpace::DrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale, bool edge_light, bool texture_edge_light)
 {
 
     if (edge_light)
@@ -2308,27 +2315,27 @@ void DrawScratchSpace::DrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale, bool 
 }
 
 
-void DrawScratchSpace::DifferDrawMesh(Mesh m)
+void DrawScratchSpace::DifferDrawMesh(const Mesh& m)
 {
     recipes.push_back({ m, vec3d{1,1,1}, vec3d{1,0,0}, vec3d{1,1,1}, false,MeshColor });
 }
 
-void DrawScratchSpace::DifferDrawMesh(Mesh m, vec3d loc)
+void DrawScratchSpace::DifferDrawMesh(const Mesh& m, vec3d loc)
 {
     recipes.push_back({ m, loc, vec3d{1,0,0}, vec3d{1,1,1}, false,MeshColor });
 }
 
-void DrawScratchSpace::DifferDrawMesh(Mesh m, vec3d loc, vec3d rot)
+void DrawScratchSpace::DifferDrawMesh(const Mesh& m, vec3d loc, vec3d rot)
 {
     recipes.push_back({ m, loc, rot, vec3d{1,1,1}, false,MeshColor });
 }
 
-void DrawScratchSpace::DifferDrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale)
+void DrawScratchSpace::DifferDrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale)
 {
     recipes.push_back({ m, loc, rot, scale, false,MeshColor });
 }
 
-void DrawScratchSpace::DifferDrawMesh(Mesh m, vec3d loc, vec3d rot, vec3d scale, bool edge_light)
+void DrawScratchSpace::DifferDrawMesh(const Mesh& m, vec3d loc, vec3d rot, vec3d scale, bool edge_light)
 {
     recipes.push_back({ m, loc, rot, scale, edge_light,MeshColor });
 }
@@ -2361,6 +2368,7 @@ vec3d DrawScratchSpace::ComputeTriangleNormal(const vec3d& p0, const vec3d& p1, 
 }
 RGB DrawScratchSpace::GouraudShade(const vec3d& normal, const RGB& base)
 {
+  
     /**/
     //Search Helper: Lambert Phong Shading Lighting 
     // 

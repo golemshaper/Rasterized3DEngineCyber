@@ -227,16 +227,21 @@ void GameRPGWorld::MusicAndFadeIn(float DeltaTime)
 }
 void GameRPGWorld::Tick(float DeltaTime)
 {
-	if (DeltaTime > 0.05f)
+	//DeltaTime = 0.02f*2.0f;
+	if (DeltaTime > 0.0333f * 2.0f)
 	{
-		DeltaTime = 0.05f;
+		
+		DeltaTime = 0.0333f * 2.0f;
 		printf("LAG SPIKE\n");
 	}
+	
+	
 	sm->Tick(DeltaTime);
 	MyScratch->PrintFPS(DeltaTime, MyTextSprites);
 }
 void GameRPGWorld::DrawSceneObjects(float DeltaTime)
 {
+
 	DidACollision = false;
 	for (int i = 0; i < MeshPropIDs.size(); ++i)
 	{
@@ -270,7 +275,9 @@ void GameRPGWorld::DrawSingleSceneObject(int objId)
 }
 void GameRPGWorld::DrawSingleSceneObject(int objId,vec3d CustomOffsetPos, Mesh CustomMesh, bool UseCustomMesh)
 {
+	
 
+	
 	//Render modifications
 	
 	MyScratch->MeshColor = RGB_White;
@@ -845,7 +852,7 @@ void GameRPGWorld::SetupStateMachine()
 //UPDATE STATES
 void GameRPGWorld::StateOverworldUpdate()
 {
-
+	
 	float DeltaTime = sm->StateDeltaTime;
 	MyScratch->MaxLambertDarkness = 0.25f;
 	MyScratch->UseFrustumCulling = false; //don't cull large mesh
@@ -884,6 +891,7 @@ void GameRPGWorld::StateOverworldUpdate()
 
 	MyScratch->MeshColor = RGB_White;
 
+
 	//---------------
 	//PLAYER MOVEMENT:
 	//---------------
@@ -897,7 +905,7 @@ void GameRPGWorld::StateOverworldUpdate()
 		//REMOVE ME!
 		//REMOVE ME!
 		//REMOVE ME!
-		StepsUntilEncounter = 0.0f;
+		//StepsUntilEncounter = 0.0f;
 		//REMOVE ME!
 		//REMOVE ME!
 		//REMOVE ME!
@@ -971,6 +979,8 @@ void GameRPGWorld::StateOverworldUpdate()
 	//Push zbuffer back to make more "room" for the depth of the scene
 	MyScratch->ClearZBufffer();
 
+
+
 	//---------------
 	// Lighting
 	// --------------
@@ -996,6 +1006,7 @@ void GameRPGWorld::StateOverworldUpdate()
 	//---------------
 	//water:
 	//---------------
+	
 	MyScratch->ZWriteOn = false; //Depth  off so we can draw as far as possible!
 	vec3d WaterLocation = { PlayerLocation.x,0.0f,PlayerLocation.z };
 	MyScratch->SetTexture(water, w32, h32);
@@ -1006,30 +1017,45 @@ void GameRPGWorld::StateOverworldUpdate()
 	Mesh wave = MyScratch->WaveMesh(WaterPlaneMesh, totalTime * 12.0f, 0.25f);
 	MyScratch->UseFrustumCulling = false;
 	MyScratch->DrawMesh(wave, WaterLocation, vec3d{ 0,0,0 }, vec3d{ 1.0f,1.0f,1.0f });
+	
+
+
 	//Water second layerFX overlay:
 	MyScratch->MoveMainspaceToExtraBuffer();
+
 	MyScratch->UseFrustumCulling = false;
 	MyScratch->UvOffsetGlobal = vec2d{ (totalTime * -0.25f) + (WaterLocation.x * 0.05f),(totalTime * -0.25f) - (WaterLocation.z * 0.05f) }; //Scrolling UV effect. Use this for water later!
-	MyScratch->DrawMesh(wave, WaterLocation, vec3d{ 0,0,0 }, vec3d{ 1.0f,1.0f,1.0f });
+//MyScratch->DrawMesh(wave, WaterLocation, vec3d{ 0,0,0 }, vec3d{ 1.0f,1.0f,1.0f });
+
+
+
 
 	//Reflection:
 	MyScratch->DrawMesh(PlayerMesh, PlayerLocationMirrored, vec3d{ 0,PlayerMovement->GetYaw(),0 }, vec3d{ PlayerScale.x,-PlayerScale.y,PlayerScale.z });
 	MyScratch->BlendBuffers(0.25f + abs(sin(totalTime)) * 0.5f); //blend two water layers
 	MyScratch->ClearZBufffer();//don't need this
 
+	
+
 	//TODO: Try drawing the water at half resolution by rendering it to a temporary buffer somehow.
 
 	//---------------
 	//terrain:
 	//---------------
+
+
 	MyScratch->PushBackDepthBuffer(20000); //Give us pleanty of space to draw the terrain!
 	//MyScratch->PushBackDepthBuffer(675); //mobile draw dist
 	MyScratch->ZWriteOn = true;
 	MyScratch->UvOffsetGlobal = vec2d{ 0.0f,0.0f };
 	MyScratch->SetTexture(overworldTexture, w256, h256);
 	MyScratch->TextureDrawOn = true;
+	//MyScratch->DrawMesh(TerrrainMesh, vec3d{ 0,0,0 }, vec3d{ 0,0,0 }, vec3d{ 1.0f,1.0f,1.0f });
 	MyScratch->DrawMesh(TerrrainMesh, vec3d{ 0,0,0 }, vec3d{ 0,0,0 }, vec3d{ 1.0f,1.0f,1.0f });
 
+
+
+	
 
 	MyScratch->UseFrustumCulling = true;//Now cull like normal
 
@@ -1048,6 +1074,7 @@ void GameRPGWorld::StateOverworldUpdate()
 	//---------------
 	//player:
 	//---------------
+
 	MyScratch->UseDepthFog = false;
 	MyScratch->UseFogHackyShading = true;
 	MyScratch->UseGouraudShading = false;
@@ -1065,6 +1092,11 @@ void GameRPGWorld::StateOverworldUpdate()
 	MyScratch->MeshColor = GI_Lighting; //psudo lighting
 	//normal render
 	MyScratch->DrawMesh(PlayerMesh, PlayerLocation + PlayerOffset, vec3d{ 0,PlayerMovement->GetYaw(),0 }, PlayerScale);
+
+	//if (true) { return; /*DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME DELETE ME */ }
+
+
+
 
 	MyScratch->UseDepthFog = true;
 	MyScratch->UseFogHackyShading = false;
@@ -1096,15 +1128,6 @@ void GameRPGWorld::StateOverworldUpdate()
 	//---------------
 	TextUpdateTick(DeltaTime);
 
-	//NPC_HOW_TO_READ:  (FIND NPC WITH TAG Dialogue, and the next Arg is the text tag!
-	/*if (MyScratch->SquaredDistance2D(PlayerLocation, NpcLocationHere) <= 1.0f) {
-		RequestedText = "RpgNpcBox";
-	}*/
-
-	/*if (MyScratch->Input->GetFireOneHold())
-	{
-
-	}*/
 }
 
 void GameRPGWorld::StateBattleTransitionStart()
