@@ -127,7 +127,7 @@ void GameRPGBattleMode::Tick(float DeltaTime)
 		//TEST ONLY
 		
 		//setting battleFinished to true will end the battle mode screen
-		//	battleFinished = true;
+			battleFinished = true;
 	}
 	MyScratch->ZWriteOn = true;
 	MyScratch->SetCamera(CameraStart, CameraEnd);

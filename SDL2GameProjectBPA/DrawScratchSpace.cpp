@@ -1226,7 +1226,7 @@ void DrawScratchSpace::PrintFPS(float deltaTime, TextSprites* tSprites)
         fpsAccumulator = 0.0f;
     }
     char fpsText[32];
-    snprintf(fpsText, sizeof(fpsText), "FPS: %.1f", fps);
+    snprintf(fpsText, sizeof(fpsText), "FPS: %.1f, DELTA: %.10000f", fps, deltaTime);
 
     DrawScratchSpace::DrawTextAtPos(10, 10, RGB{ 255,255,255,255 }, fpsText, tSprites);
 

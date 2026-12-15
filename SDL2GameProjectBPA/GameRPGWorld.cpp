@@ -227,15 +227,19 @@ void GameRPGWorld::MusicAndFadeIn(float DeltaTime)
 }
 void GameRPGWorld::Tick(float DeltaTime)
 {
-	//DeltaTime = 0.02f*2.0f;
-	if (DeltaTime > 0.0333f * 2.0f)
+	if (sm->CurrentState == State::WorldMap)
+	{
+		DeltaTime = DeltaTime * 0.65f; //slower on the world map
+	}
+	
+	/*if (DeltaTime > 0.0333f * 2.0f)
 	{
 		
 		DeltaTime = 0.0333f * 2.0f;
 		printf("LAG SPIKE\n");
-	}
+	}*/
 	
-	
+	//forced 30 FPS, but with slowdown of CPU or Speedup of CPU:    DeltaTime = 0.1f / 3;
 	sm->Tick(DeltaTime);
 	MyScratch->PrintFPS(DeltaTime, MyTextSprites);
 }
